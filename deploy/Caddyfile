@@ -1,0 +1,9 @@
+{$DOMAIN:localhost} {
+	handle /ws* {
+		reverse_proxy whisperlive:9090
+	}
+	handle {
+		root * /srv/web
+		file_server
+	}
+}
