@@ -3,7 +3,7 @@
 Reescrito de raiz. A v2 esperava por uma pausa na fala antes de transcrever (Pipecat + VAD), por isso o texto chegava tarde. A v3 usa o **WhisperLive** (streaming sobre uma janela deslizante): o texto provisório aparece enquanto se fala e fixa-se logo a seguir.
 
 ## Página web (GitHub Pages)
-A interface está em `docs/index.html` e é publicada em **https://tbbv258.github.io/meetscribe/**. É só a página: o áudio vai para **o seu servidor WhisperLive**, cujo endereço `wss://…/ws` se indica em *Definições* (fica guardado no navegador). Como a página é HTTPS, o servidor também tem de ser `wss://` (use o Caddy do `deploy/`). Design: baseado no esboço Stitch «Transcritor» (claro/escuro e móvel).
+`docs/index.html` é a página de apresentação animada e `docs/app.html` é a app. Publicam-se em **https://tbbv258.github.io/MeeTscribe/** depois de activar Settings → Pages (branch `main`, pasta `/docs`). A app é só a interface: o áudio vai para **o seu servidor WhisperLive**, cujo endereço `wss://…/ws` se indica em *Definições* (fica guardado no navegador). Como a página é HTTPS, o servidor também tem de ser `wss://` (use o Caddy do `deploy/`). Design: baseado no esboço Stitch «Transcritor» (claro/escuro e móvel).
 
 ## O que está testado e o que não está
 
@@ -55,6 +55,8 @@ Escolha «Microfone + áudio do separador», carregue em Iniciar e, na janela do
 O áudio vai para o servidor que configurar e não é guardado por esta app. O histórico no navegador guarda só texto. Peça autorização aos participantes.
 
 ## Licenças
+Em `docs/vendor/` estão cópias de Motion e WOW.js (MIT) e das fontes Alata, Instrument Sans e Source Code Pro (OFL), com os textos em `LICENSES.txt`. Os efeitos inspirados em Magic UI e react-parallax e a grelha ao estilo Tailblocks foram escritos de raiz, sem React.
+
 O código deste repositório é seu para licenciar (adicione um ficheiro LICENSE). Usa, sem os copiar, WhisperLive (MIT), WhisperX (BSD-2) e Whisper (MIT).
 
 ## Testes

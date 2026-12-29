@@ -1,7 +1,7 @@
 """Chromium real + microfone falso + servidor WhisperLive real com modelo falso (valida protocolo e interface)."""
 import asyncio, sys
 from playwright.async_api import async_playwright
-WAV = sys.argv[1]; URL = sys.argv[2] if len(sys.argv) > 2 else "http://localhost:8080/"
+WAV = sys.argv[1]; URL = sys.argv[2] if len(sys.argv) > 2 else "http://localhost:8080/app.html"
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(args=["--use-fake-ui-for-media-stream","--use-fake-device-for-media-stream",
