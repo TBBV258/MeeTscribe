@@ -17,6 +17,6 @@ services:
       DOMAIN: ${DOMAIN:-localhost}   # ex.: transcritor.exemplo.co.mz (HTTPS automático)
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - ../web:/srv/web:ro
+      - ../docs:/srv/web:ro
       - caddy_data:/data
 volumes: {models: {}, caddy_data: {}}

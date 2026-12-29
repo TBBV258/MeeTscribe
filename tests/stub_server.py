@@ -2,7 +2,8 @@
 Serve só para validar protocolo, parciais/finais e o cliente web.
 NÃO mede velocidade nem precisão do Whisper."""
 import sys, types, argparse
-sys.path.insert(0, "../WhisperLive")
+import os
+sys.path.insert(0, os.environ.get("WHISPERLIVE_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "WhisperLive")))
 import whisper_live.backend.faster_whisper_backend as fb
 
 class Seg:

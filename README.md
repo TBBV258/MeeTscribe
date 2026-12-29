@@ -2,6 +2,9 @@
 
 Reescrito de raiz. A v2 esperava por uma pausa na fala antes de transcrever (Pipecat + VAD), por isso o texto chegava tarde. A v3 usa o **WhisperLive** (streaming sobre uma janela deslizante): o texto provisório aparece enquanto se fala e fixa-se logo a seguir.
 
+## Página web (GitHub Pages)
+A interface está em `docs/index.html` e é publicada em **https://tbbv258.github.io/meetscribe/**. É só a página: o áudio vai para **o seu servidor WhisperLive**, cujo endereço `wss://…/ws` se indica em *Definições* (fica guardado no navegador). Como a página é HTTPS, o servidor também tem de ser `wss://` (use o Caddy do `deploy/`). Design: baseado no esboço Stitch «Transcritor» (claro/escuro e móvel).
+
 ## O que está testado e o que não está
 
 | Parte | Estado |
@@ -25,7 +28,7 @@ docker compose up -d --build
 ```
 Abra `https://<DOMAIN>/`. O microfone exige HTTPS (ou `localhost`). O Caddy obtém o certificado sozinho se o domínio apontar para o servidor. Na primeira ligação o modelo é descarregado (small ≈ 500 MB), por isso o primeiro arranque demora.
 
-Sem Docker: `pip install faster-whisper websockets "onnxruntime>=1.20" numba kaldialign soundfile "av<19"`, clonar `collabora/WhisperLive` no commit `71cc34e` e correr `python run_server.py --port 9090 --backend faster_whisper --max_connection_time 14400`. Depois sirva a pasta `web/` por HTTPS e faça proxy de `/ws` para a porta 9090.
+Sem Docker: `pip install faster-whisper websockets "onnxruntime>=1.20" numba kaldialign soundfile "av<19"`, clonar `collabora/WhisperLive` no commit `71cc34e` e correr `python run_server.py --port 9090 --backend faster_whisper --max_connection_time 14400`. Depois sirva a pasta `docs/` por HTTPS e faça proxy de `/ws` para a porta 9090.
 
 ## Como reduzir o atraso (por ordem de efeito)
 
@@ -55,4 +58,4 @@ O áudio vai para o servidor que configurar e não é guardado por esta app. O h
 O código deste repositório é seu para licenciar (adicione um ficheiro LICENSE). Usa, sem os copiar, WhisperLive (MIT), WhisperX (BSD-2) e Whisper (MIT).
 
 ## Testes
-`tests/stub_server.py` arranca o servidor WhisperLive real com um modelo falso (clone `collabora/WhisperLive` ao lado, no commit 71cc34e). `tests/e2e.py` corre o cliente em Chromium (Playwright) com um ficheiro WAV como microfone.
+`tests/stub_server.py` arranca o servidor WhisperLive real com um modelo falso (clone `collabora/WhisperLive` ao lado, no commit 71cc34e, ou defina `WHISPERLIVE_DIR`). `tests/e2e.py` corre o cliente em Chromium (Playwright) com um ficheiro WAV como microfone.
