@@ -8,10 +8,10 @@ Transcritor de reuniões que corre inteiro no navegador. Grava ao vivo ou import
 ## Usar
 1. Abra a app no Chrome, Edge ou Firefox.
 2. Carregue em **Importar áudio** (ou largue o ficheiro na página), ou em **Iniciar gravação**.
-3. Na primeira vez espere pela descarga do Whisper (cerca de 80 MB no modo equilibrado). Depois fica em cache.
+3. Na primeira vez espere pela descarga do Whisper (cerca de 80 MB no modo equilibrado, usado ao vivo, e 250 MB no modo preciso, usado nos ficheiros importados). Depois fica em cache.
 4. No fim pode identificar quem fala, dar nomes às vozes, corrigir frases e exportar (.md, .txt, .srt).
 
-**Palavras erradas?** Escolha «Preciso (small)», cerca de 250 MB, e carregue em «Transcrever de novo». É mais lento e acerta mais.
+**Palavras erradas numa gravação ao vivo?** No fim, escolha «Preciso (small)», cerca de 250 MB, e carregue em «Transcrever de novo». É mais lento e acerta mais.
 **Reuniões online:** «Microfone + separador» só funciona no Chrome e no Edge para computador.
 
 ## Como funciona

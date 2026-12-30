@@ -214,7 +214,9 @@ const S={rec:false,parar:false,segs:[],parcial:"",people:[],nomes:{},pcm:null,du
 /* ---------- tema e preferências ---------- */
 function theme(t){document.documentElement.dataset.theme=t;store.set("mt.theme",t);$("thL").classList.toggle("on",t==="light");$("thD").classList.toggle("on",t==="dark")}
 theme(store.get("mt.theme",matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));$("thL").onclick=()=>theme("light");$("thD").onclick=()=>theme("dark");
-for(const[k,d]of[["lang","pt"],["model","base"],["src","mic"]]){$(k).value=store.get("mt."+k,d);if(!$(k).value)$(k).value=d;$(k).addEventListener("change",()=>{store.set("mt."+k,$(k).value);motorTxt()})}
+for(const[k,d]of[["lang","pt"],["model","base"],["src","mic"]]){$(k).value=store.get("mt."+k,d);if(!$(k).value)$(k).value=d;$(k).addEventListener("change",()=>{const c=k!=="model"?k:S.fich?"modelF":S.pcm?"":k;if(c)store.set("mt."+c,$(k).value);motorTxt()})}
+/* modelo: ao vivo usa o escolhido (base por omissão); ficheiros importados usam o Preciso, a não ser que se mude com o ficheiro aberto */
+function modelo(fich){S.fich=fich;const m=$("model");m.value=fich?store.get("mt.modelF","small"):store.get("mt.model","base");if(!m.value)m.value=fich?"small":"base";motorTxt()}
 if(store.get("mt.lang","pt")==="")$("lang").value="";
 $("gpu").checked=store.get("mt.gpu","0")==="1";$("gpu").onchange=()=>store.set("mt.gpu",$("gpu").checked?"1":"0");
 function motorTxt(em){const m=$("model").value;$("engT").textContent="Whisper "+m[0].toUpperCase()+m.slice(1)+" Local"+(em?" · "+em:"")}motorTxt();
@@ -254,7 +256,7 @@ function juntar(segs,base){for(const g of segs)S.segs.push({st:base+g.st,en:base
 /* ---------- ficheiro ---------- */
 async function abrir(file){
   if(S.rec||S.ocupado){say("Termine primeiro o que está a decorrer.");return}
-  nova();S.ocupado=true;say("");estado("A abrir o ficheiro…","wait");
+  nova();modelo(true);S.ocupado=true;say("");estado("A abrir o ficheiro…","wait");
   try{const ab=await file.arrayBuffer();let au;try{au=await new OfflineAudioContext(1,1,R).decodeAudioData(ab)}catch{throw new Error("ABRIR")}
     const f=new Float32Array(au.length);for(let c=0;c<au.numberOfChannels;c++){const d=au.getChannelData(c);for(let i=0;i<d.length;i++)f[i]+=d[i]/au.numberOfChannels}
     S.pcm=f;S.dur=f.length/R;S.blob=file;$("title").value=file.name.replace(/\.[^.]+$/,"").slice(0,80);await processar();
@@ -367,7 +369,7 @@ function hist(){const q=$("q").value.trim().toLowerCase(),c=$("sess");c.textCont
     const d=new Date(x.d),s=document.createElement("small");s.textContent=(d.toDateString()===new Date().toDateString()?"Hoje":d.toLocaleDateString("pt-PT",{day:"numeric",month:"short"}))+" · "+x.segs.reduce((n,g)=>n+(g.tx.match(/\S+/g)||[]).length,0)+" palavras";b.append(t,s);b.onclick=()=>verH(x.id);
     const k=document.createElement("button");k.className="x";k.textContent="Apagar";k.onclick=()=>{if(!k.classList.contains("arma")){k.classList.add("arma");k.textContent="Confirmar";setTimeout(()=>{k.classList.remove("arma");k.textContent="Apagar"},3000);return}store.set("mt.hist",JSON.stringify(lerH().filter(y=>y.id!==x.id)));if(x.id===S.id&&!S.rec&&!S.ocupado)nova();hist()};w.append(b,k);c.append(w)})}
 function verH(id){if(S.rec||S.ocupado){say("Termine primeiro o que está a decorrer.");return}const x=lerH().find(h=>h.id===id);if(!x)return;nova();S.id=id;S.segs=x.segs.map(g=>({v:-1,...g}));S.people=x.people||[];S.nomes=x.nomes||{};S.dur=x.dur;$("title").value=x.title;$("clock").textContent=fmt(x.dur);pessoas();desenhar();hist();document.body.classList.remove("nav")}
-function nova(){S.tarefa++;Object.assign(S,{segs:[],parcial:"",nomes:{},pcm:null,dur:0,blob:null,id:null});S.people=S.people.slice();$("title").value="Nova reunião";$("clock").textContent="00:00";say("");barra();desenhar();hist()}
+function nova(){S.tarefa++;Object.assign(S,{segs:[],parcial:"",nomes:{},pcm:null,dur:0,blob:null,id:null});modelo(false);S.people=S.people.slice();$("title").value="Nova reunião";$("clock").textContent="00:00";say("");barra();desenhar();hist()}
 $("newBtn").onclick=()=>{if(S.rec||S.ocupado){say("Termine primeiro o que está a decorrer.");return}S.people=[];pessoas();nova();document.body.classList.remove("nav")};
 $("title").onchange=guardar;$("q").oninput=hist;$("mNav").onclick=e=>{e.stopPropagation();document.body.classList.toggle("nav")};document.querySelector(".main").addEventListener("click",()=>document.body.classList.remove("nav"));
 $("tipX").onclick=()=>{$("tip").hidden=true;store.set("mt.tip2","0")};if(store.get("mt.tip2","1")==="0")$("tip").hidden=true;
