@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MeeTscribe</title>
-<meta name="claude:search" content="Página de apresentação animada do MeeTscribe, um transcritor de reuniões presenciais e online em português. Mostra o som a transformar-se em texto, um percurso ao deslizar com quatro passos, demonstrações animadas das funções e os comandos de instalação. Landing page, site de produto, verde-petróleo e vermelho.">
+<meta name="claude:search" content="Página de apresentação animada do MeeTscribe, um transcritor de reuniões presenciais e online em português. Mostra o som a transformar-se em texto, um percurso ao deslizar com quatro passos, demonstrações animadas das funções e como começar. Landing page, site de produto, verde-petróleo e vermelho.">
 <link rel="stylesheet" href="vendor/wow.min.css">
 <style>
 @font-face{font-family:Alata;src:url(vendor/alata.woff2) format("woff2");font-display:swap}
@@ -51,13 +51,13 @@ h1{font-size:clamp(42px,6.6vw,88px);line-height:1.02}h1 span{display:inline-bloc
 <div id="bar"></div>
 <nav aria-label="Principal"><div class="wrap">
  <a class="logo" href="#hero"><i aria-hidden="true"><b style="animation-delay:-.2s"></b><b style="animation-delay:-.7s"></b><b style="animation-delay:-.45s"></b><b style="animation-delay:-.95s"></b></i>MeeTscribe</a>
- <div class="links"><a href="#percurso">Como funciona</a><a href="#funcoes">Funções</a><a href="#instalar">Instalar</a></div>
+ <div class="links"><a href="#percurso">Como funciona</a><a href="#funcoes">Funções</a><a href="#comecar">Começar</a></div>
  <a class="btn main" href="app.html" data-app>Abrir a app</a>
 </div></nav>
 <header id="hero">
  <div class="wrap top">
   <h1 id="h1">A reunião escreve-se enquanto se fala.</h1>
-  <div><p>O MeeTscribe ouve reuniões presenciais e online e mostra o texto em português, frase a frase, a partir do seu próprio servidor.</p>
+  <div><p>O MeeTscribe ouve reuniões presenciais e online e passa-as a texto no seu próprio computador. Grave ao vivo ou importe um ficheiro de áudio.</p>
   <div class="cta"><a class="btn main" href="app.html" data-app>Abrir a app</a><a class="btn ghost" href="https://github.com/TBBV258/MeeTscribe">Ver o código</a></div></div>
  </div>
  <div id="onda"><canvas id="wave" role="img" aria-label="Ondas de som entram pela direita, passam por uma linha vermelha e saem como texto pela esquerda"></canvas></div>
@@ -88,8 +88,8 @@ h1{font-size:clamp(42px,6.6vw,88px);line-height:1.02}h1 span{display:inline-bloc
 <section id="percurso" aria-label="Como funciona"><div id="palco"><div id="pista">
  <svg class="fio" viewBox="0 0 4000 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M0 330C300 330 320 250 500 330S800 420 1000 330 1300 240 1500 330 1800 420 2000 330 2300 240 2500 330 2800 420 3000 330 3300 240 3500 330L4000 330" fill="none" stroke="#1d6a72" stroke-width="3" vector-effect="non-scaling-stroke"/><path id="fio" d="M0 330C300 330 320 250 500 330S800 420 1000 330 1300 240 1500 330 1800 420 2000 330 2300 240 2500 330 2800 420 3000 330 3300 240 3500 330L4000 330" fill="none" stroke="#ef4444" stroke-width="5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
  <article class="passo"><div class="fig"><svg viewBox="0 0 480 300" aria-hidden="true"><circle class="anel" cx="240" cy="130" r="130"/><circle class="anel" cx="240" cy="130" r="130" style="animation-delay:-.8s"/><circle class="anel" cx="240" cy="130" r="130" style="animation-delay:-1.6s"/><rect x="200" y="40" width="80" height="140" rx="40" fill="#c7e5ea"/><path d="M200 80a40 40 0 0 1 40-40v140a40 40 0 0 1-40-40Z" fill="#84d3de"/><path d="M214 84h52M214 104h52M214 124h52" stroke="#00565e" stroke-width="6" stroke-linecap="round"/><path d="M168 130a72 72 0 0 0 144 0M240 202v46M196 250h88" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/></svg></div><div class="txt"><h2>O microfone ouve a sala</h2><p>Numa reunião online, junta também o som do separador do Meet ou do Teams.</p></div></article>
- <article class="passo"><div class="fig"><svg viewBox="0 0 480 300" id="pacs" aria-hidden="true"></svg></div><div class="txt"><h2>O som parte em pedaços de 128 ms</h2><p>Não espera por uma pausa na conversa. Cada pedaço segue logo para o servidor.</p></div></article>
- <article class="passo"><div class="fig"><svg viewBox="0 0 480 300" id="janela" aria-hidden="true"></svg></div><div class="txt"><h2>O Whisper lê uma janela que desliza</h2><p>O WhisperLive volta a ouvir os últimos segundos e vai acertando as palavras.</p></div></article>
+ <article class="passo"><div class="fig"><svg viewBox="0 0 480 300" id="pacs" aria-hidden="true"></svg></div><div class="txt"><h2>O som fica consigo</h2><p>A gravação é tratada dentro do navegador. Nenhum áudio é enviado para a Internet.</p></div></article>
+ <article class="passo"><div class="fig"><svg viewBox="0 0 480 300" id="janela" aria-hidden="true"></svg></div><div class="txt"><h2>O Whisper lê uma janela que desliza</h2><p>Corre no seu processador, volta a ouvir os últimos segundos e vai acertando as palavras.</p></div></article>
  <article class="passo"><div class="fig"><svg viewBox="0 0 480 300" aria-hidden="true"><rect x="40" y="10" width="400" height="260" rx="22" fill="#00565e"/><g><rect class="fx" x="80" y="58" width="300" height="20" rx="10"/><rect class="fx" x="80" y="98" width="230" height="20" rx="10" style="animation-delay:.5s"/><rect class="fx" x="80" y="150" width="320" height="20" rx="10" style="animation-delay:1.1s"/><rect class="fx" x="80" y="190" width="180" height="20" rx="10" style="animation-delay:1.6s"/></g></svg></div><div class="txt"><h2>O texto aparece e fixa-se</h2><p>Primeiro a cinzento, como rascunho. Quando fica certo, passa a definitivo e pode corrigi-lo.</p></div></article>
 </div></div></section>
 
@@ -118,7 +118,7 @@ h1{font-size:clamp(42px,6.6vw,88px);line-height:1.02}h1 span{display:inline-bloc
  <h2 class="wow fadeInUp">Tudo o que faz falta depois de dizer «vamos começar»</h2>
  <div class="bento" data-wow-stagger="0.1s">
   <article class="cel g wow zoomIn"><div class="demo" id="dEd"><div>Vamos abrir o <b>Odu</b> e rever as faturas.</div></div><h3>Clique na frase e corrija</h3><p>A correção fica guardada no histórico e em tudo o que exportar.</p></article>
-  <article class="cel wow zoomIn"><div class="demo"><div class="pil" id="dPil"><span>Ana</span><span>Joaquim</span><span>Marta</span><span>Orçamento</span><span>Maputo</span></div></div><h3>Nomes bem escritos</h3><p>Junte participantes e siglas. O Whisper usa-os como pista.</p></article>
+  <article class="cel wow zoomIn"><div class="demo"><div class="pil" id="dPil"><span>Ana</span><span>Pessoa 2</span><span>Marta</span><span>Joaquim</span></div></div><h3>Quem disse o quê</h3><p>Distingue as vozes no fim da reunião. Dê um nome a cada uma.</p></article>
   <article class="cel wow zoomIn"><div class="demo"><div class="busca" id="dBu"><div>prazo</div><p>Reunião de direção</p><p>O <mark>prazo</mark> é sexta-feira</p><p>Revisão do orçamento</p></div></div><h3>Procure no que foi dito</h3><p>O histórico fica no seu navegador e só guarda texto.</p></article>
   <article class="cel g wow zoomIn"><div class="demo" id="dOn"><svg viewBox="0 0 640 200" aria-hidden="true"><g fill="none" stroke-width="6" stroke-linecap="round"><path class="corre" d="M150 50C300 50 300 100 430 100" stroke="#ef4444"/><path class="corre" d="M150 150C300 150 300 100 430 100" stroke="#2f929d"/></g><text x="0" y="55">Microfone</text><text x="0" y="155">Separador</text><g id="mix"></g></svg></div><h3>Os dois lados da chamada</h3><p>Junta o seu microfone ao som do Meet ou do Teams, no Chrome ou Edge para computador.</p></article>
   <article class="cel g wow zoomIn"><div class="demo fich" id="dEx"><span>.md</span><span>.txt</span><span>.srt</span><span>.webm</span></div><h3>Leve a ata no formato que precisa</h3><p>Markdown, texto simples, legendas ou o áudio da reunião.</p></article>
@@ -137,26 +137,21 @@ h1{font-size:clamp(42px,6.6vw,88px);line-height:1.02}h1 span{display:inline-bloc
  <g data-p="20"><path d="M-100 700C160 610 300 690 520 640S900 600 1100 660 1350 610 1500 650V1100H-100Z" fill="#23818c"/></g>
  <g data-p="70" id="gente"></g>
  <g data-p="110"><path d="M120 850C120 800 1280 800 1280 850L1340 1200H60Z" fill="#00363c"/><path d="M120 850C120 800 1280 800 1280 850 1280 890 120 890 120 850Z" fill="#00565e"/><ellipse cx="700" cy="846" rx="80" ry="15" fill="#00282c"/><rect x="640" y="824" width="120" height="20" rx="10" fill="#c7e5ea"/><circle class="anel" cx="700" cy="834" r="90"/><circle class="anel" cx="700" cy="834" r="90" style="animation-delay:-1.2s"/><path d="M380 836h90l14 22H366Z" fill="#f7fafa"/><path d="M930 836h90l14 22H916Z" fill="#f7fafa"/></g>
-</svg><div class="wrap"><h2 class="wow fadeInLeft">À volta da mesa ou cada um em sua casa</h2><p class="wow fadeInLeft" data-wow-delay=".15s">Ponha o microfone ao centro da mesa, ou partilhe o som do separador. O resto é igual.</p></div></section>
+</svg><div class="wrap"><h2 class="wow fadeInLeft">À volta da mesa ou cada um em sua casa</h2><p class="wow fadeInLeft" data-wow-delay=".15s">Ponha o microfone ao centro da mesa, ou partilhe o som do separador. Já tem a gravação? Importe o ficheiro.</p></div></section>
 
 <style>
-#instalar .duo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(30px,5vw,80px);align-items:center}@media(max-width:860px){#instalar .duo{grid-template-columns:minmax(0,1fr)}}
-.term{background:#0b0f0f;color:#e0e3e3;border-radius:20px;overflow:hidden}.term header{display:flex;gap:8px;padding:16px 18px;background:#1c2021}.term i{width:12px;height:12px;border-radius:9px;background:#3f494a}.term i:first-child{background:var(--red)}
-.term pre{margin:0;padding:22px;min-height:236px;font:600 15px/1.8 "Source Code Pro",monospace;overflow-x:auto}.term button{margin:0 22px 22px;min-height:44px;padding:0 18px;border:2px solid #3f494a;background:none;color:#fff;border-radius:99px;font:600 15px "Instrument Sans",sans-serif;cursor:pointer}
-#instalar ul{list-style:none;padding:0;margin:28px 0 0}#instalar li{padding:16px 0;border-top:2px solid var(--line)}#instalar li b{display:block}
+#comecar .duo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(30px,5vw,80px);align-items:center}@media(max-width:860px){#comecar .duo{grid-template-columns:minmax(0,1fr)}}
+.fi{align-self:flex-start;background:var(--red);color:#1c0505;border-radius:14px;padding:14px 22px;font:600 17px "Source Code Pro",monospace}#dUp{background:var(--teal);color:#fff;border-radius:26px;padding:clamp(22px,4vw,44px);min-height:360px;display:flex;flex-direction:column;gap:14px;font:400 clamp(19px,2.2vw,26px)/1.3 Alata,sans-serif}.ba{height:10px;border-radius:9px;background:#ffffff33;overflow:hidden;margin-block:6px 12px}.ba i{display:block;height:100%;background:#fff;transform-origin:0 0}
+#comecar ul{list-style:none;padding:0;margin:28px 0 0}#comecar li{padding:16px 0;border-top:2px solid var(--line)}#comecar li b{display:block}
 #orb{position:relative;height:clamp(330px,42vw,520px);margin-top:clamp(70px,9vw,120px);overflow:clip}#orb .c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:400 clamp(24px,3vw,40px)/1.1 Alata,sans-serif;text-align:center}
 #orb .o{position:absolute;left:50%;top:50%;background:var(--teal);color:#fff;border-radius:99px;padding:10px 18px;font-weight:600;white-space:nowrap}#orb .o.b{background:var(--red);color:#1c0505}@media(max-width:640px){#orb{height:480px}#orb .o{font-size:14px;padding:7px 13px}#orb .c{font-size:20px}#dOn text{font-size:27px}}
 </style>
-<section id="instalar" class="band"><div class="wrap"><div class="duo">
- <div class="term wow slideInLeft"><header aria-hidden="true"><i></i><i></i><i></i></header><pre id="cmd">git clone https://github.com/TBBV258/MeeTscribe
-cd MeeTscribe/deploy
-cp .env.example .env
-# edite DOMAIN e API_KEY no ficheiro .env
-docker compose up -d --build</pre><button id="cop" type="button">Copiar comandos</button></div>
- <div><h2 class="wow fadeInUp">Corre no seu servidor</h2><ul data-wow-stagger=".12s">
- <li class="wow fadeInRight"><b>Um servidor com Docker</b>Em processador use os modelos base ou small. Os maiores pedem placa NVIDIA.</li>
- <li class="wow fadeInRight"><b>Um domínio com HTTPS</b>O navegador só liberta o microfone em páginas seguras. O Caddy trata do certificado.</li>
- <li class="wow fadeInRight"><b>Ainda em teste</b>O atraso e a precisão com o modelo real ainda não foram medidos. A app mostra uma estimativa do atraso durante a gravação.</li></ul></div></div>
+<section id="comecar" class="band"><div class="wrap"><div class="duo">
+ <div class="wow slideInLeft" id="dUp" aria-hidden="true"><div class="fi">reuniao.mp3</div><div class="ba"><i></i></div><p>Bom dia a todos.</p><p>Vamos começar a reunião pelo orçamento.</p><p>A próxima é no dia 15 de janeiro, em Maputo.</p></div>
+ <div><h2 class="wow fadeInUp">Nada para instalar</h2><ul data-wow-stagger=".12s">
+ <li class="wow fadeInRight"><b>Abra a app e largue lá o áudio</b>MP3, M4A, WAV, MP4 e outros formatos que o seu navegador abra. Ou carregue em «Iniciar gravação».</li>
+ <li class="wow fadeInRight"><b>A primeira vez precisa de Internet</b>O modelo Whisper é descarregado uma vez, cerca de 80 MB no modo equilibrado, e fica guardado no navegador.</li>
+ <li class="wow fadeInRight"><b>A rapidez depende do computador</b>O modo rápido acompanha melhor a conversa. O modo preciso acerta mais palavras e demora mais.</li></ul></div></div>
  <div id="orb"><div class="c">Feito com<br>código aberto</div></div>
 </div></section>
 
@@ -165,7 +160,7 @@ docker compose up -d --build</pre><button id="cop" type="button">Copiar comandos
 #eq{display:flex;align-items:flex-end;gap:clamp(3px,.6vw,8px);height:clamp(120px,18vw,240px);padding-inline:6px}#eq i{flex:1;background:var(--pale);border-radius:9px 9px 0 0;height:100%;transform-origin:50% 100%;transform:scaleY(.2)}
 footer{background:var(--deep);color:#e3f3f5;padding-block:26px}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}footer .logo{margin-right:auto}footer button{min-height:44px;background:none;border:2px solid #ffffff66;color:#fff;border-radius:99px;padding:0 18px;font:600 15px "Instrument Sans",sans-serif;cursor:pointer}footer a{padding-block:10px}
 </style>
-<section id="fim"><div class="wrap"><h2 class="wow bounceInUp">Na próxima reunião, levante a cabeça.</h2><div class="cta"><a class="btn main" href="app.html" data-app>Abrir a app</a><a class="btn ghost" href="#instalar">Instalar o servidor</a></div></div><div id="eq" aria-hidden="true"></div></section>
+<section id="fim"><div class="wrap"><h2 class="wow bounceInUp">Na próxima reunião, levante a cabeça.</h2><div class="cta"><a class="btn main" href="app.html" data-app>Abrir a app</a><a class="btn ghost" href="app.html" data-app>Importar uma gravação</a></div></div><div id="eq" aria-hidden="true"></div></section>
 <footer><div class="wrap"><span class="logo">MeeTscribe</span><a href="https://github.com/TBBV258/MeeTscribe">GitHub</a><a href="vendor/LICENSES.txt" data-lic>Licenças</a><button id="pausa" type="button" aria-pressed="false">Parar animações</button></div></footer>
 
 <script src="vendor/motion.js"></script>
@@ -182,14 +177,14 @@ if(calm||!window.WOW)$$('.wow').forEach(e=>e.classList.remove('wow'));else new W
 
 /* figuras repetidas */
 const env=i=>.35+.65*Math.abs(Math.sin(i*1.7)*Math.cos(i*.6));
-$('#pacs').innerHTML=[0,1,2,3].map(k=>`<g class="pac" style="animation-delay:${-k*.65}s"><rect y="80" width="104" height="104" rx="18" fill="${k%2?'#84d3de':'#c7e5ea'}"/>${[0,1,2,3,4].map(i=>{const h=66*env(i+k*5);return`<rect x="${20+i*14}" y="${132-h/2}" width="8" height="${h}" rx="4" fill="#00565e"/>`}).join('')}<text x="52" y="216" fill="#fff" text-anchor="middle" font-size="20" font-weight="600">128 ms</text></g>`).join('');
+$('#pacs').innerHTML=[0,1,2,3].map(k=>`<g class="pac" style="animation-delay:${-k*.65}s"><rect y="80" width="104" height="104" rx="18" fill="${k%2?'#84d3de':'#c7e5ea'}"/>${[0,1,2,3,4].map(i=>{const h=66*env(i+k*5);return`<rect x="${20+i*14}" y="${132-h/2}" width="8" height="${h}" rx="4" fill="#00565e"/>`}).join('')}</g>`).join('');
 $('#janela').innerHTML=Array.from({length:24},(_,i)=>{const h=170*env(i);return`<rect class="osc" style="animation-delay:${-i*.13}s" x="${i*20+4}" y="${140-h/2}" width="10" height="${h}" rx="5" fill="#84d3de"/>`}).join('')+'<rect class="jan" x="0" y="26" width="280" height="228" rx="20" fill="#ef444433" stroke="#ef4444" stroke-width="6"/>';
 $('#mix').innerHTML=Array.from({length:12},(_,i)=>{const h=130*env(i+3);return`<rect class="osc" style="animation-delay:${-i*.17}s" x="${440+i*16}" y="${100-h/2}" width="9" height="${h}" rx="5" fill="${i%2?'#ef4444':'#2f929d'}"/>`}).join('');
 const pessoas=innerWidth<700?[[590,'#8d5a3b','#f7fafa','#1b1210','Começamos?'],[815,'#6b4129','#ffb688','#160d09','Está na ata.']]:[[270,'#ffd2b0','#ef4444','#3b1f14','Bom dia!'],[540,'#8d5a3b','#f7fafa','#1b1210','Começamos?'],[860,'#6b4129','#ffb688','#160d09','Está na ata.'],[1130,'#c98f68','#00363c','#2b1a12','De acordo.']];
 $('#gente').innerHTML=pessoas.map(([x,pele,roupa,cab,t],i)=>`<g transform="translate(${x} 640)"><path d="M-105 300V130C-105 70-60 52 0 52S105 70 105 130V300Z" fill="${roupa}"/><path d="M30 54C70 60 105 74 105 130V300H46C64 220 62 120 30 54Z" fill="#00282c" opacity=".16"/><rect x="-22" y="14" width="44" height="58" rx="20" fill="${pele}"/><ellipse cx="0" cy="-28" rx="50" ry="58" fill="${pele}"/><path d="${i%2?'M-54-24C-62-100 62-100 54-24 40-62-34-64-54-24Z':'M-56 26C-76-110 76-110 56 26 46-10 48-40 26-54-4-36-40-44-44-10Z'}" fill="${cab}"/><g class="fala" style="animation-delay:${i*1.5}s"><rect x="-84" y="-172" width="168" height="54" rx="27" fill="#fff"/><path d="M-12-120H16L0-100Z" fill="#fff"/><text y="-138" text-anchor="middle" font-size="21" font-weight="600" fill="#00363c">${t}</text></g></g>`).join('');
 $$('#fita div').forEach(d=>{const s=d.dataset.t.split(',').map(t=>`<span>${t}</span>`).join('');d.innerHTML=`<p style="display:flex">${s}</p>`+`<p style="display:flex" aria-hidden="true">${s}</p>`.repeat(5)});
 $('#eq').innerHTML='<i></i>'.repeat(innerWidth<700?26:56);
-const orbs=[['WhisperLive',0],['Whisper',0],['faster-whisper',0],['WhisperX',1],['Caddy',1],['Motion',1],['WOW.js',1]];
+const orbs=[['Whisper',0],['Transformers.js',0],['ONNX Runtime',0],['3D-Speaker',1],['Motion',1],['WOW.js',1]];
 $('#orb').insertAdjacentHTML('beforeend',orbs.map(([n,r])=>`<span class="o${r?'':' b'}">${n}</span>`).join(''));
 
 /* título: cada palavra sobe com mola */
@@ -247,7 +242,7 @@ if(!calm){
 /* fita acelera com o scroll; órbita; equalizador final */
 let ly=scrollY,vel=0;const fit=$$('#fita div').map(e=>({e,x:0,d:e.dataset.d?1:-1})),orb=$$('#orb .o'),barras=$$('#eq i');let ang=0;
 const vista=new Set();const olho=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vista.add(e.target.id):vista.delete(e.target.id)));['#fita','#orb','#fim'].forEach(s=>olho.observe($(s)));
-const orbita=()=>{const o=$('#orb'),w=o.clientWidth,hh=o.clientHeight;orb.forEach((e,i)=>{if(w<600){const a=ang+i*2*Math.PI/7;e.style.transform=`translate(-50%,-50%) translate(${Math.cos(a)*(w/2-68)}px,${Math.sin(a)*hh*.43}px)`;return}const fora=orbs[i][1],n=fora?4:3,k=fora?i-3:i,a=ang*(fora?-.7:1)+k*2*Math.PI/n,rx=fora?Math.min(w*.42,540):Math.min(w*.27,330),ry=hh*(fora?.42:.26);e.style.transform=`translate(-50%,-50%) translate(${Math.cos(a)*rx}px,${Math.sin(a)*ry}px)`})};
+const orbita=()=>{const o=$('#orb'),w=o.clientWidth,hh=o.clientHeight;orb.forEach((e,i)=>{if(w<600){const a=ang+i*2*Math.PI/6;e.style.transform=`translate(-50%,-50%) translate(${Math.cos(a)*(w/2-68)}px,${Math.sin(a)*hh*.43}px)`;return}const fora=orbs[i][1],n=3,k=fora?i-3:i,a=ang*(fora?-.7:1)+k*2*Math.PI/n,rx=fora?Math.min(w*.42,540):Math.min(w*.27,330),ry=hh*(fora?.42:.26);e.style.transform=`translate(-50%,-50%) translate(${Math.cos(a)*rx}px,${Math.sin(a)*ry}px)`})};
 let ut=0;const ciclo=t=>{const dt=Math.min(50,t-ut);ut=t;const v=scrollY-ly;ly=scrollY;vel+=(v-vel)*.12;
  if(!still){
   if(vista.has('fita'))for(const f of fit){const larg=f.e.firstChild.offsetWidth;f.x=(f.x+f.d*(dt*.07+Math.abs(vel)*.9))%larg;f.e.style.transform=`translateX(${f.x-(f.d>0?larg:0)}px) skewX(${Math.max(-14,Math.min(14,-vel*.35))}deg)`}
@@ -264,6 +259,7 @@ if(!calm){
  repetir($('#dPil'),async()=>{await animate('#dPil span',{scale:[0,1],rotate:[-14,0]},{delay:stagger(.16),type:spring,stiffness:320,damping:14});await espera(1900);await animate('#dPil span',{scale:0},{delay:stagger(.05),duration:.2})});
  const bu=$('#dBu'),cx1=bu.querySelector('div'),ln=[...bu.querySelectorAll('p')];repetir(bu,async()=>{ln.forEach(p=>p.style.opacity=1);cx1.textContent='';await espera(600);for(let i=1;i<=5;i++){cx1.textContent='prazo'.slice(0,i);await espera(140)}ln[0].style.opacity=ln[2].style.opacity=.15;await espera(2600)});
  const fi=$$('#dEx span'),larg=()=>Math.min(110,$('#dEx').clientWidth/4.4);repetir($('#dEx'),async()=>{const l=larg();fi.forEach((e,i)=>animate(e,{x:[0,(i-1.5)*l],y:[50,0],rotate:[0,(i-1.5)*7],scale:[.4,1]},{type:spring,stiffness:190,damping:13,delay:i*.09}));await espera(2700);fi.forEach((e,i)=>animate(e,{x:0,y:50,rotate:0,scale:.4},{duration:.35,delay:i*.04}));await espera(700)});
+ const ln2=$$('#dUp p');repetir($('#dUp'),async()=>{ln2.forEach(p=>p.style.opacity=0);$('#dUp i').style.transform='scaleX(0)';await animate('#dUp .fi',{y:[-90,0],rotate:[-16,-3],scale:[1.25,1]},{type:spring,stiffness:200,damping:13});animate('#dUp i',{scaleX:[0,1]},{duration:2.6,ease:'linear'});for(const p of ln2){await espera(650);animate(p,{opacity:[0,1],x:[-30,0]},{duration:.4})}await espera(3000)});
  if(matchMedia('(hover:hover)').matches)$$('.cel').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();animate(c,{rotateY:((e.clientX-r.left)/r.width-.5)*9,rotateX:-((e.clientY-r.top)/r.height-.5)*9},{duration:.25})});c.addEventListener('pointerleave',()=>animate(c,{rotateX:0,rotateY:0},{type:spring,stiffness:200,damping:14}))});
  hover('.btn',e=>{animate(e,{scale:1.06},{type:spring,stiffness:400,damping:12});return()=>animate(e,{scale:1},{type:spring,stiffness:400,damping:16})});
 }else $$('#dEx span').forEach((e,i)=>e.style.transform=`translateX(${(i-1.5)*76}px)`);
@@ -271,7 +267,6 @@ if(!calm){
 
 $('#pausa').onclick=e=>{still=!still;root.classList.toggle('still',still);e.currentTarget.textContent=still?'Retomar animações':'Parar animações';e.currentTarget.setAttribute('aria-pressed',still)};
 if(calm)$('#pausa').hidden=true;
-$('#cop').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('#cmd').textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto e copie'}setTimeout(()=>b.textContent='Copiar comandos',1800)};
 }
 </script>
 </body>

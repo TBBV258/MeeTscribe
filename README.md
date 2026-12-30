@@ -1,63 +1,36 @@
-# MeeTscribe — Transcritor de Reuniões (baixo atraso)
+# MeeTscribe
 
-Reescrito de raiz. A v2 esperava por uma pausa na fala antes de transcrever (Pipecat + VAD), por isso o texto chegava tarde. A v3 usa o **WhisperLive** (streaming sobre uma janela deslizante): o texto provisório aparece enquanto se fala e fixa-se logo a seguir.
+Transcritor de reuniões que corre inteiro no navegador. Grava ao vivo ou importa um ficheiro de áudio e passa-o a texto com o Whisper, sem servidor. O áudio não sai do computador.
 
-## Página web (GitHub Pages)
-`docs/index.html` é a página de apresentação animada e `docs/app.html` é a app. Publicam-se em **https://tbbv258.github.io/MeeTscribe/** depois de activar Settings → Pages (branch `main`, pasta `/docs`). A app é só a interface: o áudio vai para **o seu servidor WhisperLive**, cujo endereço `wss://…/ws` se indica em *Definições* (fica guardado no navegador). Como a página é HTTPS, o servidor também tem de ser `wss://` (use o Caddy do `deploy/`). Design: baseado no esboço Stitch «Transcritor» (claro/escuro e móvel).
+- Apresentação: https://tbbv258.github.io/MeeTscribe/
+- App: https://tbbv258.github.io/MeeTscribe/docs/app.html
 
-## O que está testado e o que não está
+## Usar
+1. Abra a app no Chrome, Edge ou Firefox.
+2. Carregue em **Importar áudio** (ou largue o ficheiro na página), ou em **Iniciar gravação**.
+3. Na primeira vez espere pela descarga do Whisper (cerca de 80 MB no modo equilibrado). Depois fica em cache.
+4. No fim pode identificar quem fala, dar nomes às vozes, corrigir frases e exportar (.md, .txt, .srt).
 
-| Parte | Estado |
+**Palavras erradas?** Escolha «Preciso (small)», cerca de 250 MB, e carregue em «Transcrever de novo». É mais lento e acerta mais.
+**Reuniões online:** «Microfone + separador» só funciona no Chrome e no Edge para computador.
+
+## Como funciona
+| Ficheiro | Função |
 |---|---|
-| Cliente web (microfone → PCM 16 kHz → WebSocket → ecrã, exportar .txt/.md/.srt, histórico, reconexão) | Testado em Chromium com microfone simulado |
-| Protocolo com o servidor WhisperLive **real** (commit 71cc34e) | Testado, mas com um **modelo falso** (os pesos do Whisper não se descarregam no ambiente onde construí isto) |
-| Chave de acesso (`bearer`) | Testada: sem chave e chave errada são recusadas |
-| **Velocidade e precisão reais do Whisper, atraso real, português de Moçambique** | **Não testado.** Depende do seu servidor |
-| Docker / Caddy / HTTPS | Escrito, **não executado** (sem Docker onde construí) |
-| `refinar.py` (WhisperX) | Escrito, só verificada a sintaxe |
-| Captura de áudio do Meet/Teams pelo separador | Não testada (Chrome/Edge no computador) |
+| `docs/index.html` | página de apresentação animada |
+| `docs/app.html` | a app (interface baseada no esboço Stitch) |
+| `docs/whisper-worker.js` | Whisper com Transformers.js 4.3.2; modelos `onnx-community/whisper-*` |
+| `docs/vozes-worker.js` | distingue vozes com o modelo CAM++ (3D-Speaker) e agrupamento |
+| `docs/sw.js` | permite usar vários núcleos do processador no GitHub Pages; guarda a app em cache |
 
-O número «Atraso aprox.» no ecrã mede, em tempo real, a diferença entre o áudio enviado e o fim do último texto recebido. Use-o para saber o atraso verdadeiro no seu servidor.
+## O que foi testado
+Em Chromium, com o Whisper **base real** e uma reunião sintética em português de 35 s com duas vozes: importar MP3, gravar ao vivo com microfone simulado, separar as vozes, dar nomes, exportar e histórico.
 
-## Instalar (servidor com Docker)
+Ainda por testar: vozes reais e português de Moçambique, os modelos tiny e small dentro do navegador, a opção da placa gráfica, o som do separador (Meet/Teams), Firefox e reuniões longas. Ficheiros com mais de cerca de 2 horas podem esgotar a memória do navegador.
 
-```bash
-cd deploy
-cp .env.example .env     # edite DOMAIN e API_KEY
-docker compose up -d --build
-```
-Abra `https://<DOMAIN>/`. O microfone exige HTTPS (ou `localhost`). O Caddy obtém o certificado sozinho se o domínio apontar para o servidor. Na primeira ligação o modelo é descarregado (small ≈ 500 MB), por isso o primeiro arranque demora.
-
-Sem Docker: `pip install faster-whisper websockets "onnxruntime>=1.20" numba kaldialign soundfile "av<19"`, clonar `collabora/WhisperLive` no commit `71cc34e` e correr `python run_server.py --port 9090 --backend faster_whisper --max_connection_time 14400`. Depois sirva a pasta `docs/` por HTTPS e faça proxy de `/ws` para a porta 9090.
-
-## Como reduzir o atraso (por ordem de efeito)
-
-1. **Modelo mais pequeno ou GPU.** Em CPU use `base` ou `small`; `medium` e `large-v3-turbo` só com GPU NVIDIA. É o factor dominante.
-2. **Servidor perto** (rede local ou VPS na região) e **uma só reunião de cada vez**.
-3. **Microfone de conferência USB** colocado ao centro. Áudio limpo evita repetições e correcções tardias.
-4. Preencher «Nomes e termos» com siglas e nomes (SAM, GES20, LOGISAM, Odoo…).
-
-## Reuniões online
-Escolha «Microfone + áudio do separador», carregue em Iniciar e, na janela do navegador, escolha o separador do Meet/Teams e marque **Partilhar áudio do separador** (Chrome ou Edge, no computador). Use auscultadores para não haver eco. Para capturar o som do sistema inteiro ou de apps de desktop, veja o Meetily abaixo.
-
-## Depois da reunião (opcional)
-`deploy/refinar.py` usa o **WhisperX** em lote: texto final mais cuidado, tempos por palavra e, com um token Hugging Face (modelo pyannote), identificação de quem fala. Guarde o áudio com «Guardar áudio» e corra:
-`python refinar.py reuniao.webm --lang pt --model small --speakers 4`
-
-## Repositórios avaliados
-- **WhisperLive** (MIT): servidor de streaming usado, sem modificações.
-- **WhisperX** (BSD-2): só no passo opcional, não é streaming.
-- **openai/whisper** (MIT): o modelo por baixo de tudo.
-- **Meetily** (MIT): app de desktop pronta (captura microfone + som do sistema, resumos). Boa alternativa se quiser algo instalado no computador.
-- **SenseVoice**: não serve, o modelo publicado não suporta português.
-
-## Privacidade
-O áudio vai para o servidor que configurar e não é guardado por esta app. O histórico no navegador guarda só texto. Peça autorização aos participantes.
+Testes: `tests/app_test.py` (precisa dos pesos do Whisper base e das bibliotecas em local, ver `tests/rt.py`).
 
 ## Licenças
-Em `docs/vendor/` estão cópias de Motion e WOW.js (MIT) e das fontes Alata, Instrument Sans e Source Code Pro (OFL), com os textos em `LICENSES.txt`. Os efeitos inspirados em Magic UI e react-parallax e a grelha ao estilo Tailblocks foram escritos de raiz, sem React.
+Whisper (MIT), Transformers.js e 3D-Speaker/CAM++ (Apache-2.0), ONNX Runtime, Motion e WOW.js (MIT), fontes Alata, Instrument Sans e Source Code Pro (OFL). Textos em `docs/vendor/LICENSES.txt`. Este repositório ainda não tem licença própria.
 
-O código deste repositório é seu para licenciar (adicione um ficheiro LICENSE). Usa, sem os copiar, WhisperLive (MIT), WhisperX (BSD-2) e Whisper (MIT).
-
-## Testes
-`tests/stub_server.py` arranca o servidor WhisperLive real com um modelo falso (clone `collabora/WhisperLive` ao lado, no commit 71cc34e, ou defina `WHISPERLIVE_DIR`). `tests/e2e.py` corre o cliente em Chromium (Playwright) com um ficheiro WAV como microfone.
+A versão anterior, com servidor WhisperLive, está no histórico do Git.
